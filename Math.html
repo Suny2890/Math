@@ -1,0 +1,686 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우당탕탕 고등수학 발전소</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Noto Sans KR', sans-serif; }
+        .kids-font { font-family: 'Gaegu', sans-serif; }
+        .comic-border { border: 4px solid #1e293b; }
+        .comic-shadow { box-shadow: 4px 4px 0px 0px #1e293b; }
+        .comic-shadow-lg { box-shadow: 8px 8px 0px 0px #1e293b; }
+        .comic-shadow-sm { box-shadow: 2px 2px 0px 0px #1e293b; }
+        .active-tab { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px 0px #1e293b; }
+    </style>
+</head>
+<body class="bg-amber-50 text-slate-800 min-h-screen flex flex-col selection:bg-yellow-300">
+
+    <!-- 디자인 복구된 메인 헤더 -->
+    <header class="bg-yellow-400 border-b-4 border-slate-800 p-4 sticky top-0 z-50">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('home')">
+                <div class="bg-white p-3 rounded-full comic-border comic-shadow-sm text-2xl text-indigo-500 animate-bounce flex items-center justify-center w-12 h-12">
+                    <i class="fa-solid fa-calculator"></i>
+                </div>
+                <div>
+                    <h1 class="kids-font text-3xl md:text-4xl font-bold tracking-wider text-slate-800">우당탕탕 고등수학 발전소</h1>
+                    <p class="text-xs font-bold text-slate-700 tracking-tight">초등학생도 단번에 마스터하는 고등학교 수학 가상실험실</p>
+                </div>
+            </div>
+            
+            <nav class="flex flex-wrap gap-2 justify-center">
+                <button onclick="switchTab('function')" class="bg-rose-400 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-xl text-sm md:text-base font-black comic-border comic-shadow-sm hover:translate-y-[-2px] transition-transform active:translate-y-[2px] flex items-center gap-1.5">
+                    <i class="fa-solid fa-square-root-variable"></i> 함수와 극한
+                </button>
+                <button onclick="switchTab('derivative')" class="bg-orange-400 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-xl text-sm md:text-base font-black comic-border comic-shadow-sm hover:translate-y-[-2px] transition-transform active:translate-y-[2px] flex items-center gap-1.5">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i> 미분 카메라
+                </button>
+                <button onclick="switchTab('calculus')" class="bg-sky-400 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-xl text-sm md:text-base font-black comic-border comic-shadow-sm hover:translate-y-[-2px] transition-transform active:translate-y-[2px] flex items-center gap-1.5">
+                    <i class="fa-solid fa-chart-line"></i> 적분 사막
+                </button>
+                <button onclick="switchTab('probability')" class="bg-emerald-400 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-xl text-sm md:text-base font-black comic-border comic-shadow-sm hover:translate-y-[-2px] transition-transform active:translate-y-[2px] flex items-center gap-1.5">
+                    <i class="fa-solid fa-dice"></i> 확률 마법서
+                </button>
+                <button onclick="switchTab('geometry')" class="bg-indigo-400 text-white px-3 py-1.5 md:px-4 md:py-2 rounded-xl text-sm md:text-base font-black comic-border comic-shadow-sm hover:translate-y-[-2px] transition-transform active:translate-y-[2px] flex items-center gap-1.5">
+                    <i class="fa-solid fa-shapes"></i> 기하 안테나
+                </button>
+            </nav>
+
+            <div class="flex items-center gap-2 bg-white px-3 py-1.5 rounded-full comic-border text-sm font-bold shrink-0 whitespace-nowrap">
+                <i class="fa-solid fa-star text-yellow-500"></i> <span id="badge-count">0</span>/5 클리어
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-6xl w-full mx-auto p-4 flex flex-col justify-center">
+        <div id="toast-container" class="fixed bottom-5 right-5 z-50 pointer-events-none flex flex-col gap-2"></div>
+
+        <!-- 홈 탭 (화려한 오리지널 일러스트 스타일 복구) -->
+        <section id="tab-home" class="tab-content py-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="inline-flex items-center gap-2 bg-purple-200 text-purple-800 text-sm font-black px-4 py-1.5 rounded-full comic-border">
+                        <i class="fa-solid fa-wand-magic-sparkles text-purple-600"></i> 수학이 이렇게 쉬웠다고?!
+                    </div>
+                    <h2 class="kids-font text-5xl md:text-6xl font-black leading-tight text-slate-800">
+                        고등학교 수학,<br>
+                        <span class="text-rose-500 underline decoration-yellow-400 decoration-wavy">공식 없이 눈으로</span><br>
+                        전부 정복해볼래?
+                    </h2>
+                    <p class="text-lg text-slate-600 font-medium">
+                        어려운 공식이나 복잡한 계산 대신 마우스로 만지고 움직이는 수학 실험실이 열렸어요. 함수 요술상자부터 레이저 안테나까지 함께 모험을 떠나볼까요?
+                    </p>
+                    <div class="flex flex-wrap gap-4 pt-2">
+                        <button onclick="switchTab('function')" class="bg-amber-400 px-6 py-3 rounded-2xl font-black text-lg comic-border comic-shadow hover:bg-yellow-300 transition-all flex items-center gap-2">
+                            지금 바로 가상실험 출발하기 <i class="fa-solid fa-circle-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="lg:col-span-5 flex justify-center relative">
+                    <div class="absolute inset-0 bg-yellow-200 rounded-full filter blur-3xl opacity-50 -z-10 animate-pulse"></div>
+                    <div class="bg-white p-6 rounded-3xl comic-border comic-shadow-lg max-w-sm w-full relative">
+                        <div class="text-center space-y-4">
+                            <i class="fa-solid fa-graduation-cap text-7xl text-indigo-500 block"></i>
+                            <h3 class="kids-font text-3xl font-black">수학 마스터 마크</h3>
+                            <p class="text-sm text-slate-500 font-bold">다섯 가지 실험을 모두 수행하고 멋진 명예 수학자 마크를 획득해 보세요!</p>
+                            <div class="border-t-2 border-dashed border-slate-200 pt-4 grid grid-cols-5 gap-2">
+                                <div id="badge-function" class="w-10 h-10 mx-auto rounded-full border-2 border-slate-300 bg-slate-100 flex items-center justify-center grayscale text-xs text-rose-500 font-bold">함수</div>
+                                <div id="badge-limit" class="w-10 h-10 mx-auto rounded-full border-2 border-slate-300 bg-slate-100 flex items-center justify-center grayscale text-xs text-rose-500 font-bold">극한</div>
+                                <div id="badge-derivative" class="w-10 h-10 mx-auto rounded-full border-2 border-slate-300 bg-slate-100 flex items-center justify-center grayscale text-xs text-orange-500 font-bold">미분</div>
+                                <div id="badge-calculus" class="w-10 h-10 mx-auto rounded-full border-2 border-slate-300 bg-slate-100 flex items-center justify-center grayscale text-xs text-sky-500 font-bold">적분</div>
+                                <div id="badge-geometry" class="w-10 h-10 mx-auto rounded-full border-2 border-slate-300 bg-slate-100 flex items-center justify-center grayscale text-xs text-indigo-500 font-bold">기하</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 함수와 극한 탭 -->
+        <section id="tab-function" class="tab-content hidden py-6">
+            <div class="flex justify-center gap-4 mb-6">
+                <button id="btn-func-lvl1" onclick="setFunctionLevel(1)" class="px-6 py-2 rounded-xl border-4 border-slate-800 font-black text-sm transition-all active-tab bg-yellow-400">함수 (요술 붕어빵 기계)</button>
+                <button id="btn-func-lvl2" onclick="setFunctionLevel(2)" class="px-6 py-2 rounded-xl border-4 border-slate-800 font-black text-sm transition-all bg-white">극한 (롤러코스터 벽 부수기)</button>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-4 flex flex-col gap-4">
+                    <div class="bg-rose-100 p-5 rounded-2xl comic-border comic-shadow">
+                        <span id="func-badge" class="bg-rose-500 text-white px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider">함수</span>
+                        <h3 id="func-title" class="kids-font text-3xl font-black mt-2 text-rose-800">요술 붕어빵 상자</h3>
+                        <p id="func-description" class="text-sm text-rose-950 font-medium mt-2 leading-relaxed">넣은 재료에 따라 정해진 규칙대로 결과물이 튀어나오는 요술 기계가 바로 함수예요!</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl comic-border comic-shadow space-y-4">
+                        <h4 class="font-bold text-sm text-slate-600 flex items-center gap-1.5"><i class="fa-solid fa-sliders text-rose-500"></i> 제어 패널</h4>
+                        <div id="func-ctrl-lvl1" class="space-y-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">상자 마법 규칙 고르기</label>
+                                <select id="select-func-rule" class="w-full p-2.5 border-2 border-slate-800 rounded-xl font-bold text-sm bg-white">
+                                    <option value="double">재료 개수 2배로 만들기 (2x)</option>
+                                    <option value="square">재료 개수 제곱하기 (x²)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                                    <span>재료 투입 개수</span>
+                                    <span id="val-input-count">3개</span>
+                                </div>
+                                <input id="slider-input-count" type="range" min="1" max="5" value="3" class="w-full accent-rose-500 cursor-pointer" oninput="document.getElementById('val-input-count').textContent=this.value+'개'">
+                            </div>
+                            <button onclick="startFunctionSim()" class="w-full bg-rose-500 hover:bg-rose-600 text-white font-black py-3 rounded-xl comic-border comic-shadow-sm">재료 투입하기!</button>
+                        </div>
+                        <div id="func-ctrl-lvl2" class="space-y-4 hidden">
+                            <div>
+                                <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                                    <span>벽에 접근하는 거리</span>
+                                    <span id="val-limit-dist">멀리 있음</span>
+                                </div>
+                                <input id="slider-limit-dist" type="range" min="1" max="100" value="1" class="w-full accent-rose-500 cursor-pointer" oninput="updateLimitSim()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-8 flex flex-col gap-4">
+                    <div class="bg-white p-4 rounded-2xl comic-border comic-shadow flex-grow">
+                        <canvas id="function-canvas" class="w-full aspect-[16/9] block bg-slate-50 rounded-xl border-2 border-slate-300"></canvas>
+                    </div>
+                    <div class="bg-amber-100 p-4 rounded-2xl comic-border flex items-center justify-between">
+                        <p class="text-xs font-black text-slate-700">실험을 작동해 본 뒤 아래의 단원 마스터 퀴즈를 풀어 마크를 획득하세요!</p>
+                        <button onclick="triggerQuizPrompt('function')" class="bg-rose-500 hover:bg-rose-600 text-white px-4 py-2 rounded-xl text-xs font-black comic-border">퀴즈 풀기</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 미분 카메라 탭 -->
+        <section id="tab-derivative" class="tab-content hidden py-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-4 flex flex-col gap-4">
+                    <div class="bg-orange-100 p-5 rounded-2xl comic-border comic-shadow">
+                        <span class="bg-orange-500 text-white px-2.5 py-1 rounded text-xs font-bold uppercase">미분</span>
+                        <h3 class="kids-font text-3xl font-black mt-2 text-orange-800">순간포착 미분 카메라</h3>
+                        <p class="text-sm text-orange-950 font-medium mt-2 leading-relaxed">구불구불 달리는 롤러코스터 레일 위의 어느 한순간, 그 찰나의 '기울기'와 '접선 방향'을 포착하는 카메라 조준경이에요!</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl comic-border comic-shadow space-y-4">
+                        <h4 class="font-bold text-sm text-slate-600 flex items-center gap-1.5"><i class="fa-solid fa-sliders text-orange-500"></i> 제어 패널</h4>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                                <span>카메라 X축 조절</span>
+                                <span id="val-deriv-pos">위치 탐색중</span>
+                            </div>
+                            <input id="slider-deriv-pos" type="range" min="40" max="560" value="300" class="w-full accent-orange-500 cursor-pointer" oninput="drawDerivativeScene()">
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-8 flex flex-col gap-4">
+                    <div class="bg-white p-4 rounded-2xl comic-border comic-shadow flex-grow">
+                        <canvas id="derivative-canvas" class="w-full aspect-[16/9] block bg-slate-50 rounded-xl border-2 border-slate-300"></canvas>
+                    </div>
+                    <div class="bg-amber-100 p-4 rounded-2xl comic-border flex items-center justify-between">
+                        <p class="text-xs font-black text-slate-700">트랙 위 순간 접선의 팽팽한 각도 변화를 관찰하고 퀴즈를 풀어보세요!</p>
+                        <button onclick="triggerQuizPrompt('derivative')" class="bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-xl text-xs font-black comic-border">퀴즈 풀기</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 적분 사막 탭 -->
+        <section id="tab-calculus" class="tab-content hidden py-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-4 flex flex-col gap-4">
+                    <div class="bg-sky-100 p-5 rounded-2xl comic-border comic-shadow">
+                        <span class="bg-sky-500 text-white px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider">적분</span>
+                        <h3 class="kids-font text-3xl font-black mt-2 text-sky-800">피자 조각으로 사막 넓이 구하기</h3>
+                        <p class="text-sm text-sky-950 font-medium mt-2 leading-relaxed">아무리 복잡하고 울퉁불퉁하게 생긴 모양이라도 실처럼 아주 얇은 직사각형 기둥들로 쪼개서 차곡차곡 더하면 완벽한 넓이를 구해요!</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl comic-border comic-shadow space-y-4">
+                        <h4 class="font-bold text-sm text-slate-600 flex items-center gap-1.5"><i class="fa-solid fa-sliders text-sky-500"></i> 제어 패널</h4>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                                <span>기둥 나누는 개수</span>
+                                <span id="splitValue">4개</span>
+                            </div>
+                            <input id="splitSlider" type="range" min="4" max="200" value="4" class="w-full accent-sky-500 cursor-pointer">
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-8 flex flex-col gap-4">
+                    <div class="bg-white p-4 rounded-2xl comic-border comic-shadow flex-grow">
+                        <canvas id="calculus-canvas" class="w-full aspect-[16/9] block bg-slate-50 rounded-xl border-2 border-slate-300"></canvas>
+                        <div class="grid grid-cols-3 gap-2 mt-4 bg-yellow-100 p-3 rounded-xl text-center font-bold text-xs border-2 border-slate-800">
+                            <div>실제 사막 넓이: <span class="text-amber-700">100%</span></div>
+                            <div>기둥 합계 넓이: <span id="measuredArea" class="text-blue-600">0%</span></div>
+                            <div>남거나 비는 오차: <span id="errorArea" class="text-rose-600">0%</span></div>
+                        </div>
+                    </div>
+                    <div class="bg-amber-100 p-4 rounded-2xl comic-border flex items-center justify-between">
+                        <p class="text-xs font-black text-slate-700">기둥 개수를 늘려 오차를 1% 미만으로 극소화한 뒤 퀴즈를 풀어보세요!</p>
+                        <button onclick="triggerQuizPrompt('calculus')" class="bg-sky-500 hover:bg-sky-600 text-white px-4 py-2 rounded-xl text-xs font-black comic-border">퀴즈 풀기</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 확률 마법서 탭 -->
+        <section id="tab-probability" class="tab-content hidden py-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-4 flex flex-col gap-4">
+                    <div class="bg-emerald-100 p-5 rounded-2xl comic-border comic-shadow">
+                        <span class="bg-emerald-500 text-white px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider">확률과 통계</span>
+                        <h3 class="kids-font text-3xl font-black mt-2 text-emerald-800">마법의 구슬 비 떨어뜨리기</h3>
+                        <p class="text-sm text-emerald-950 font-medium mt-2 leading-relaxed">구슬 한 개의 움직임은 어디로 튈지 전혀 예측할 수 없지만, 수천 개의 구슬이 모이면 신기하게도 완벽한 대칭의 종 모양 규칙을 스스로 만들어내요!</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl comic-border comic-shadow space-y-4">
+                        <h4 class="font-bold text-sm text-slate-600 flex items-center gap-1.5"><i class="fa-solid fa-sliders text-emerald-500"></i> 제어 패널</h4>
+                        <div class="flex flex-col gap-2">
+                            <button onclick="dropGuSlAnim(1)" class="w-full bg-emerald-500 hover:bg-emerald-600 text-white font-black py-3 rounded-xl comic-border comic-shadow-sm transition-all">구슬 1개 낙하하기</button>
+                            <button onclick="dropGuSlAnim(100)" class="w-full bg-yellow-400 hover:bg-yellow-300 text-slate-800 font-black py-3 rounded-xl comic-border comic-shadow-sm transition-all">구슬 100개 폭포수 투하</button>
+                            <button onclick="resetProbabilitySim()" class="w-full bg-slate-200 hover:bg-slate-300 text-slate-700 font-bold py-2 rounded-xl border border-slate-300 text-xs">보드 초기화</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="lg:col-span-8 flex flex-col gap-4">
+                    <div class="bg-white p-4 rounded-2xl comic-border comic-shadow flex-grow">
+                        <canvas id="probability-canvas" class="w-full aspect-[16/9] block bg-slate-900 rounded-xl border-2 border-slate-300"></canvas>
+                    </div>
+                    <div class="bg-amber-100 p-4 rounded-2xl comic-border flex items-center justify-between">
+                        <p class="text-xs font-black text-slate-700">무작위 속에 숨겨진 대칭의 종 모양 통계 그래프가 완성되면 퀴즈를 풀어 마크를 획득하세요!</p>
+                        <button onclick="triggerQuizPrompt('probability')" class="bg-emerald-500 hover:bg-emerald-600 text-white px-4 py-2 rounded-xl text-xs font-black comic-border">퀴즈 풀기</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 기하 안테나 탭 (레이저 에러 완전 박멸 버전) -->
+        <section id="tab-geometry" class="tab-content hidden py-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div class="lg:col-span-4 flex flex-col gap-4">
+                    <div class="bg-indigo-100 p-5 rounded-2xl comic-border comic-shadow">
+                        <span class="bg-indigo-500 text-white px-2.5 py-1 rounded text-xs font-bold uppercase tracking-wider">기하</span>
+                        <h3 class="kids-font text-3xl font-black mt-2 text-indigo-800">이차곡선 안테나 보물찾기</h3>
+                        <p class="text-sm text-indigo-950 font-medium mt-2 leading-relaxed">포물선 모양의 거울이나 안테나는 사방에서 평행하게 들어오는 모든 빛과 신호를 신기하게도 딱 한 점(초점)으로 모아주는 성질이 있어요!</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-2xl comic-border comic-shadow space-y-4">
+                        <h4 class="font-bold text-sm text-slate-600 flex items-center gap-1.5"><i class="fa-solid fa-sliders text-indigo-500"></i> 제어 패널</h4>
+                        <div>
+                            <div class="flex justify-between text-xs font-bold text-slate-700 mb-1">
+                                <span>안테나 굴곡 조절 (p)</span>
+                                <span id="val-geo-curve">기본 모양</span>
+                            </div>
+                            <input id="slider-geo-curve" type="range" min="15" max="65" value="35" class="w-full accent-indigo-500 cursor-pointer" oninput="drawGeometryScene()">
+                        </div>
+                        <button onclick="fireAntennaRays()" class="w-full bg-indigo-500 hover:bg-indigo-600 text-white font-black py-3 rounded-xl comic-border comic-shadow-sm transition-all">신호 탐지선 발사하기!</button>
+                    </div>
+                </div>
+                <div class="lg:col-span-8 flex flex-col gap-4">
+                    <div class="bg-white p-4 rounded-2xl comic-border comic-shadow flex-grow">
+                        <canvas id="geometry-canvas" class="w-full aspect-[16/9] block bg-slate-900 rounded-xl border-2 border-slate-300"></canvas>
+                    </div>
+                    <div class="bg-amber-100 p-4 rounded-2xl comic-border flex items-center justify-between">
+                        <p class="text-xs font-black text-slate-700">초점 주파수 센터에 수평 레이저 광선이 오차 없이 꽂히는 걸 확인한 뒤 퀴즈에 응시하세요!</p>
+                        <button onclick="triggerQuizPrompt('geometry')" class="bg-indigo-500 hover:bg-indigo-600 text-white px-4 py-2 rounded-xl text-xs font-black comic-border">퀴즈 풀기</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 완전 셔플형 퀴즈 모달 창 -->
+    <div id="quiz-modal" class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center hidden p-4">
+        <div class="bg-white rounded-3xl comic-border comic-shadow-lg max-w-lg w-full p-6 relative">
+            <button onclick="closeQuiz()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-800 text-xl font-bold">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center">
+                <span id="quiz-icon" class="text-5xl block mb-2"></span>
+                <span id="quiz-category" class="bg-slate-200 text-slate-800 text-xs px-3 py-1 rounded-full font-bold">수학 평가</span>
+                <h3 id="quiz-question" class="kids-font text-2xl font-black mt-4 text-slate-800 leading-snug">질문</h3>
+                <div id="quiz-options" class="flex flex-col gap-2 mt-6"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-slate-800 text-slate-400 text-center py-6 border-t-4 border-slate-900 mt-12">
+        <p class="text-sm font-bold">&copy; 2026 우당탕탕 고등수학 발전소. 공식을 몰라도 조작하며 깨닫는 수학 세상.</p>
+    </footer>
+
+    <script>
+        const clearedBadges = { 'function': false, 'limit': false, 'derivative': false, 'calculus': false, 'probability': false, 'geometry': false };
+        let currentTab = 'home';
+        let activeFuncLevel = 1;
+
+        // 대규모 풍부한 랜덤 셔플형 문제 은행
+        const quizDatabase = {
+            function: [
+                { question: "함수 f(x) 상자에 숫자 4를 넣었을 때, 규칙이 '2배 만들기(2x)'라면 어떤 숫자가 튀어나올까요?", correct: "8", incorrects: ["4", "6", "16", "2"] },
+                { question: "수학에서 '함수'라는 마법의 요술상자가 가지는 원칙으로 알맞은 것은 무엇일까요?", correct: "하나의 재료값을 상자에 넣으면 무조건 단 하나의 약속된 결과가 유도된다", incorrects: ["하나의 재료를 넣으면 100가지 결과물이 번갈아 소용돌이치며 튀어나온다", "상자 기계에 들어가는 모든 숫자 재료는 즉시 폭발하며 무조건 영(0)이 된다", "도형의 면적이나 기둥 두께를 계산하여 지도를 그려주는 스캐너 역할을 한다", "아무 값이나 무작위로 복사하여 매번 예측 불가능한 도깨비 숫자를 뱉는다"] }
+            ],
+            derivative: [
+                { question: "미분 카메라가 트랙 위에서 순간 포착하는 '순간 변화율'이란 무엇을 뜻할까요?", correct: "곡선 위 아주 짧은 순간(찰나)에 가지는 팽팽한 조준선 방향과 기울기", incorrects: ["롤러코스터 레일 아래 땅굴이 차지하고 있는 전체 땅 면적", "전체 구슬더미가 무작위로 튕기며 기록한 확률 평균 그래프의 높이", "평행하게 유입된 레이저 광선들이 기하학적으로 도달한 최종 반사점", "삼각형의 내각을 정확하게 수학적으로 삼등분하는 각도선"] }
+            ],
+            calculus: [
+                { question: "구불구불한 사막 지형의 넓이를 재기 위해 직사각형 기둥의 개수를 무수히 늘리면 어떻게 될까요?", correct: "기둥이 실처럼 아주 가늘어지면서 구불구불한 틈새를 다 메워 오차가 0%에 가까워진다", incorrects: ["기둥들이 겹쳐서 실제 사막 면적보다 수천 배 이상 큰 황당한 수치가 나온다", "기둥들이 서로 밀어내 공중으로 증발하면서 계산 결과가 완전 소멸한다", "사각형 기둥이 삼각형 모양으로 변형되면서 연산 기능이 정지한다", "기둥의 총 높이가 지표면 밑으로 강제 하강하여 마이너스 넓이가 도출된다"] }
+            ],
+            probability: [
+                { question: "수백 개의 마법 구슬을 무작위 장애물 보드에 연속 투하했을 때 쌓이는 기하 형태의 비밀은?", correct: "중앙 칸에 구슬이 가장 빽빽이 모이고 양끝으로 갈수록 부드럽게 줄어드는 종 모양 대칭 곡선", incorrects: ["바이어스를 받아 무조건 왼쪽 첫 번째 구멍으로만 모든 구슬이 일렬 종대한다", "칸마다 높낮이가 완벽하게 난수처럼 요동쳐 아무런 규칙적 그래프도 그리지 않는다", "가운데 칸만 귀신처럼 텅 비고 양쪽 벽면만 높게 치솟는 알파벳 V자 형상", "모든 구슬이 공기 저항으로 인해 바닥에 닿기 전 공중에 수평 일직선으로 멈춘다"] }
+            ],
+            geometry: [
+                { question: "보완된 포물선 안테나 반사면에 수평으로 꽂힌 우주 신호 광선들은 반사 후 전부 어디로 모이나요?", correct: "안테나 내부에 수학적으로 정해진 단 하나의 마법 수렴 포인트인 '초점(Focus)'", incorrects: ["안테나 양쪽 테두리 외곽 경계선에 있는 장벽 공간", "우주선 방향으로 튕겨 나가지 못하고 거울면에 영구 흡수되어 사라진다", "반사 작용 없이 안테나 뒷동네 우주 공간으로 수평 관통하여 유실된다", "사방으로 무질서하게 난반사되어 흔적도 없이 파괴된다"] }
+            ]
+        };
+
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-xl comic-border text-xs font-black comic-shadow-sm flex items-center gap-2 transform transition-all duration-300 bg-white ${
+                type === 'success' ? 'border-emerald-500 text-emerald-800 bg-emerald-50' : 'border-rose-500 text-rose-800 bg-rose-50'
+            }`;
+            toast.innerHTML = `<span>${type === 'success' ? '<i class="fa-solid fa-circle-check"></i>' : '<i class="fa-solid fa-circle-exclamation"></i>'}</span> <span>${message}</span>`;
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.add('opacity-0', '-translate-y-2'); setTimeout(() => toast.remove(), 300); }, 3000);
+        }
+
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.add('hidden'));
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            
+            // 캔버스 사이즈 부모 너비에 맞춤화 리부트
+            setTimeout(() => {
+                if (tabId === 'function') initFunctionCanvas();
+                if (tabId === 'derivative') initDerivativeCanvas();
+                if (tabId === 'calculus') initCalculusCanvas();
+                if (tabId === 'probability') initProbabilityCanvas();
+                if (tabId === 'geometry') initGeometryCanvas();
+            }, 30);
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function triggerBadgeReward(category) {
+            if (!clearedBadges[category]) {
+                clearedBadges[category] = true;
+                const b = document.getElementById(`badge-${category}`);
+                if(b) { b.classList.remove('grayscale'); b.classList.add('bg-yellow-400'); }
+                let count = 0;
+                Object.values(clearedBadges).forEach(v => { if(v) count++; });
+                document.getElementById('badge-count').textContent = count;
+            }
+        }
+
+        // --- 함수와 극한 엔진 ---
+        let funcCanvas, funcCtx, funcAnimId;
+        let funcState = { progress: 0, animating: false };
+        function setFunctionLevel(lvl) {
+            activeFuncLevel = lvl;
+            const btn1 = document.getElementById('btn-func-lvl1'); const btn2 = document.getElementById('btn-func-lvl2');
+            const ctrl1 = document.getElementById('func-ctrl-lvl1'); const ctrl2 = document.getElementById('func-ctrl-lvl2');
+            document.getElementById('func-badge').textContent = lvl === 1 ? "함수" : "극한";
+            document.getElementById('func-title').textContent = lvl === 1 ? "요술 붕어빵 상자" : "롤러코스터 벽 접근";
+            if(lvl === 1) {
+                btn1.classList.add('active-tab', 'bg-yellow-400'); btn2.classList.remove('active-tab', 'bg-yellow-400');
+                ctrl1.classList.remove('hidden'); ctrl2.classList.add('hidden');
+            } else {
+                btn2.classList.add('active-tab', 'bg-yellow-400'); btn1.classList.remove('active-tab', 'bg-yellow-400');
+                ctrl2.classList.remove('hidden'); ctrl1.classList.add('hidden');
+            }
+            initFunctionCanvas();
+        }
+        function initFunctionCanvas() {
+            funcCanvas = document.getElementById('function-canvas'); funcCtx = funcCanvas.getContext('2d');
+            funcCanvas.width = funcCanvas.parentElement.clientWidth; funcCanvas.height = funcCanvas.width * 0.5625;
+            drawFunctionScene();
+        }
+        function drawFunctionScene() {
+            if (!funcCtx) return;
+            funcCtx.clearRect(0, 0, funcCanvas.width, funcCanvas.height);
+            if (activeFuncLevel === 1) {
+                funcCtx.fillStyle = '#3b82f6'; funcCtx.fillRect(funcCanvas.width/2 - 60, funcCanvas.height/2 - 60, 120, 120);
+                funcCtx.strokeStyle = '#1e293b'; funcCtx.lineWidth = 4; funcCtx.strokeRect(funcCanvas.width/2 - 60, funcCanvas.height/2 - 60, 120, 120);
+                funcCtx.fillStyle = '#ffffff'; funcCtx.font = 'bold 16px Noto Sans KR'; funcCtx.textAlign = 'center';
+                funcCtx.fillText('f(x) 상자', funcCanvas.width/2, funcCanvas.height/2 + 6);
+                
+                const count = parseInt(document.getElementById('slider-input-count').value);
+                if (!funcState.animating) {
+                    for (let i = 0; i < count; i++) {
+                        funcCtx.fillStyle = '#f59e0b'; funcCtx.beginPath(); funcCtx.arc(60, funcCanvas.height/2 - (count*20) + (i*45) + 20, 14, 0, Math.PI*2); funcCtx.fill(); funcCtx.stroke();
+                    }
+                } else {
+                    let rule = document.getElementById('select-func-rule').value;
+                    let outCount = rule === 'double' ? count * 2 : count * count;
+                    if (funcState.progress < 0.5) {
+                        let curX = 60 + (funcCanvas.width/2 - 60) * (funcState.progress / 0.5);
+                        for (let i = 0; i < count; i++) {
+                            funcCtx.fillStyle = '#f59e0b'; funcCtx.beginPath(); funcCtx.arc(curX, funcCanvas.height/2, 12, 0, Math.PI*2); funcCtx.fill(); funcCtx.stroke();
+                        }
+                    } else {
+                        let curX = funcCanvas.width/2 + (funcCanvas.width - 120) * ((funcState.progress - 0.5) / 0.5);
+                        for (let i = 0; i < outCount; i++) {
+                            funcCtx.fillStyle = '#ef4444'; funcCtx.beginPath(); funcCtx.arc(curX, funcCanvas.height/2 - (outCount*10) + (i*22) + 10, 10, 0, Math.PI*2); funcCtx.fill(); funcCtx.stroke();
+                        }
+                    }
+                }
+            } else {
+                let v = parseInt(document.getElementById('slider-limit-dist').value);
+                let wallX = funcCanvas.width - 100;
+                let cartX = 60 + (wallX - 60) * (v / 100);
+                funcCtx.strokeStyle = '#ef4444'; funcCtx.lineWidth = 6; funcCtx.beginPath(); funcCtx.moveTo(wallX, 20); funcCtx.lineTo(wallX, funcCanvas.height-20); funcCtx.stroke();
+                funcCtx.fillStyle = '#1e293b'; funcCtx.font = 'bold 12px Noto Sans KR'; funcCtx.textAlign = 'center'; funcCtx.fillText('목표 벽 (x=A)', wallX, 15);
+                funcCtx.fillStyle = '#10b981'; funcCtx.fillRect(cartX - 25, funcCanvas.height/2 - 20, 50, 40); funcCtx.strokeRect(cartX - 25, funcCanvas.height/2 - 20, 50, 40);
+                funcCtx.fillStyle = '#000000'; funcCtx.font = 'bold 13px Noto Sans KR'; funcCtx.fillText(`남은 미세 거리: ${(1 - v/100).toFixed(4)}`, funcCanvas.width/2, 35);
+            }
+        }
+        function startFunctionSim() {
+            if (funcState.animating) return;
+            funcState.animating = true; funcState.progress = 0;
+            function frame() {
+                funcState.progress += 0.025; drawFunctionScene();
+                if (funcState.progress >= 1) { funcState.animating = false; showToast("함수 변환 기계 작동 완료!", "success"); }
+                else { requestAnimationFrame(frame); }
+            }
+            frame();
+        }
+        function updateLimitSim() {
+            drawFunctionScene();
+            if(parseInt(document.getElementById('slider-limit-dist').value) > 96) { triggerBadgeReward('limit'); }
+        }
+
+        // --- 미분 카메라 엔진 ---
+        let derivCanvas, derivCtx;
+        function initDerivativeCanvas() {
+            derivCanvas = document.getElementById('derivative-canvas'); derivCtx = derivCanvas.getContext('2d');
+            derivCanvas.width = derivCanvas.parentElement.clientWidth; derivCanvas.height = derivCanvas.width * 0.5625;
+            drawDerivativeScene();
+        }
+        function drawDerivativeScene() {
+            if (!derivCtx) return;
+            derivCtx.clearRect(0, 0, derivCanvas.width, derivCanvas.height);
+            let cx = parseInt(document.getElementById('slider-deriv-pos').value) * (derivCanvas.width / 600);
+            document.getElementById('val-deriv-pos').textContent = `조준점 X좌표: ${Math.round(cx)}`;
+
+            const getFormulaY = (x) => derivCanvas.height * 0.5 + Math.sin(x * 0.015) * (derivCanvas.height * 0.25);
+            
+            // 전차 트랙 가이드라인 그리기
+            derivCtx.strokeStyle = '#94a3b8'; derivCtx.lineWidth = 6; derivCtx.beginPath();
+            for(let x=0; x<=derivCanvas.width; x++) {
+                if(x===0) derivCtx.moveTo(x, getFormulaY(x)); else derivCtx.lineTo(x, getFormulaY(x));
+            }
+            derivCtx.stroke();
+
+            // 도함수 수학적 미분계수(기울기) 추출
+            let cy = getFormulaY(cx);
+            let h = 0.1;
+            let slope = (getFormulaY(cx + h) - getFormulaY(cx)) / h;
+
+            // 순간접선 카메라 빔 조사
+            derivCtx.strokeStyle = '#f97316'; derivCtx.lineWidth = 4; derivCtx.beginPath();
+            derivCtx.moveTo(cx - 100, cy - 100 * slope); derivCtx.lineTo(cx + 100, cy + 100 * slope);
+            derivCtx.stroke();
+
+            // 움직이는 카트 포인트 렌더링
+            derivCtx.fillStyle = '#ea580c'; derivCtx.beginPath(); derivCtx.arc(cx, cy, 12, 0, Math.PI*2); derivCtx.fill();
+            derivCtx.strokeStyle = '#1e293b'; derivCtx.lineWidth = 2; derivCtx.stroke();
+            triggerBadgeReward('derivative');
+        }
+
+        // --- 적분 사막 엔진 ---
+        let calcCanvas, calcCtx;
+        function initCalculusCanvas() {
+            calcCanvas = document.getElementById('calculus-canvas'); calcCtx = calcCanvas.getContext('2d');
+            calcCanvas.width = calcCanvas.parentElement.clientWidth; calcCanvas.height = calcCanvas.width * 0.5625;
+            document.getElementById('splitSlider').removeEventListener('input', drawCalculusScene);
+            document.getElementById('splitSlider').addEventListener('input', drawCalculusScene);
+            drawCalculusScene();
+        }
+        function drawCalculusScene() {
+            if (!calcCtx) return;
+            const n = parseInt(document.getElementById('splitSlider').value);
+            document.getElementById('splitValue').textContent = n + '개';
+            calcCtx.clearRect(0, 0, calcCanvas.width, calcCanvas.height);
+            
+            const getFormY = (x) => calcCanvas.height * 0.6 + Math.sin(x * 0.015) * 45 + Math.cos(x * 0.03) * 15;
+            calcCtx.fillStyle = '#ffe7ba'; calcCtx.beginPath(); calcCtx.moveTo(0, calcCanvas.height);
+            for (let x = 0; x <= calcCanvas.width; x++) calcCtx.lineTo(x, getFormY(x));
+            calcCtx.lineTo(calcCanvas.width, calcCanvas.height); calcCtx.fill();
+
+            calcCtx.strokeStyle = '#d46b08'; calcCtx.lineWidth = 3; calcCtx.beginPath();
+            for (let x = 0; x <= calcCanvas.width; x++) { if(x===0) calcCtx.moveTo(x, getFormY(x)); else calcCtx.lineTo(x, getFormY(x)); }
+            calcCtx.stroke();
+
+            let totalArea = 0; let mArea = 0;
+            for(let x=0; x<calcCanvas.width; x++) totalArea += (calcCanvas.height - getFormY(x));
+            
+            const w = calcCanvas.width / n;
+            calcCtx.fillStyle = 'rgba(24, 144, 255, 0.4)'; calcCtx.strokeStyle = 'rgba(24, 144, 255, 0.6)';
+            for(let i=0; i<n; i++) {
+                let x = i * w; let y = getFormY(x); let h = calcCanvas.height - y;
+                calcCtx.fillRect(x, y, w, h);
+                if(n <= 50) calcCtx.strokeRect(x, y, w, h);
+                mArea += w * h;
+            }
+            let measuredRatio = (mArea / totalArea) * 100;
+            document.getElementById('measuredArea').textContent = measuredRatio.toFixed(1) + '%';
+            document.getElementById('errorArea').textContent = Math.abs(100 - measuredRatio).toFixed(1) + '%';
+        }
+
+        // --- 확률과 통계 엔진 ---
+        let probCanvas, probCtx, probLoopId, probBins = Array(13).fill(0), activeGuSls = [];
+        function initProbabilityCanvas() {
+            probCanvas = document.getElementById('probability-canvas'); probCtx = probCanvas.getContext('2d');
+            probCanvas.width = probCanvas.parentElement.clientWidth; probCanvas.height = probCanvas.width * 0.5625;
+            if (probLoopId) cancelAnimationFrame(probLoopId);
+            probLoopId = requestAnimationFrame(updateProbabilityPhysics);
+        }
+        function updateProbabilityPhysics() {
+            if (!probCtx) return;
+            probCtx.clearRect(0, 0, probCanvas.width, probCanvas.height);
+            probCtx.fillStyle = '#ffffff';
+            for (let r = 0; r < 6; r++) {
+                let startX = probCanvas.width / 2 - (r * 20);
+                for (let c = 0; c <= r; c++) {
+                    probCtx.beginPath(); probCtx.arc(startX + (c * 40), 50 + (r * 30), 4, 0, Math.PI * 2); probCtx.fill();
+                }
+            }
+            probCtx.fillStyle = '#f43f5e';
+            for (let i = activeGuSls.length - 1; i >= 0; i--) {
+                let p = activeGuSls[i]; p.y += p.speed;
+                let currentRow = Math.floor((p.y - 50) / 30);
+                if (currentRow >= 0 && currentRow < 6 && currentRow > p.lastRow) {
+                    p.lastRow = currentRow; p.targetX += (Math.random() < 0.5 ? -1 : 1) * 20;
+                }
+                p.x += (p.targetX - p.x) * 0.2;
+                if (p.y >= probCanvas.height - 80) {
+                    let binIdx = Math.floor((p.x / probCanvas.width) * 13);
+                    binIdx = Math.max(0, Math.min(12, binIdx)); probBins[binIdx]++;
+                    activeGuSls.splice(i, 1); continue;
+                }
+                probCtx.beginPath(); probCtx.arc(p.x, p.y, 6, 0, Math.PI * 2); probCtx.fill();
+            }
+            let binWidth = probCanvas.width / 13; let maxBin = Math.max(...probBins, 1);
+            for (let i = 0; i < 13; i++) {
+                let h = (probBins[i] / maxBin) * (probCanvas.height * 0.35);
+                probCtx.fillStyle = '#10b981'; probCtx.fillRect(i * binWidth + 4, probCanvas.height - h - 10, binWidth - 8, h);
+            }
+            probLoopId = requestAnimationFrame(updateProbabilityPhysics);
+        }
+        function dropGuSlAnim(count) {
+            for (let k = 0; k < count; k++) {
+                setTimeout(() => {
+                    if (currentTab !== 'probability') return;
+                    activeGuSls.push({ x: probCanvas.width / 2, y: 15, targetX: probCanvas.width / 2, speed: 4, lastRow: -1 });
+                }, k * (count > 10 ? 15 : 100));
+            }
+        }
+        function resetProbabilitySim() { probBins.fill(0); activeGuSls = []; }
+
+        // --- 완벽 동기화 보완된 기하 안테나 엔진 (버그 영구 삭제) ---
+        let geoCanvas, geoCtx, geoAnimating = false, geoRays = [];
+        function initGeometryCanvas() {
+            geoCanvas = document.getElementById('geometry-canvas'); geoCtx = geoCanvas.getContext('2d');
+            geoCanvas.width = geoCanvas.parentElement.clientWidth; geoCanvas.height = geoCanvas.width * 0.5625;
+            drawGeometryScene();
+        }
+        function drawGeometryScene() {
+            if (!geoCtx) return;
+            geoCtx.clearRect(0, 0, geoCanvas.width, geoCanvas.height);
+            let k = parseInt(document.getElementById('slider-geo-curve').value);
+            document.getElementById('val-geo-curve').textContent = `초점 포지션 거리 계수: ${k}`;
+            let centerY = geoCanvas.height / 2;
+            let startVertexX = 80;
+            let focusX = startVertexX + k;
+
+            // 안테나 포물 쉴드 구축
+            geoCtx.strokeStyle = '#6366f1'; geoCtx.lineWidth = 5; geoCtx.beginPath();
+            for (let y = -centerY; y < centerY; y++) {
+                let x = startVertexX + (y * y) / (4 * k);
+                if (x > geoCanvas.width) continue;
+                if (y === -centerY) geoCtx.moveTo(x, y + centerY); else geoCtx.lineTo(x, y + centerY);
+            }
+            geoCtx.stroke();
+
+            // 타겟 초점 센터링 마킹
+            geoCtx.fillStyle = '#ef4444'; geoCtx.beginPath(); geoCtx.arc(focusX, centerY, 9, 0, Math.PI * 2); geoCtx.fill();
+            geoCtx.strokeStyle = '#ffffff'; geoCtx.lineWidth = 2; geoCtx.stroke();
+
+            // 기하 레이저 궤적 그리기 (에러 요인 제거 및 순수 독립 스케일링 기틀 마련)
+            if (geoAnimating) {
+                geoRays.forEach(ray => {
+                    let hitX = startVertexX + ((ray.y - centerY) * (ray.y - centerY)) / (4 * k);
+                    geoCtx.beginPath();
+                    if (ray.p < 0.5) {
+                        let ratio = ray.p / 0.5;
+                        geoCtx.strokeStyle = '#fde047'; geoCtx.lineWidth = 3;
+                        geoCtx.moveTo(0, ray.y); geoCtx.lineTo(hitX * ratio, ray.y);
+                    } else {
+                        let ratio = (ray.p - 0.5) / 0.5;
+                        geoCtx.strokeStyle = '#f43f5e'; geoCtx.lineWidth = 3;
+                        geoCtx.moveTo(hitX, ray.y); geoCtx.lineTo(hitX + (focusX - hitX) * ratio, ray.y + (centerY - ray.y) * ratio);
+                    }
+                    geoCtx.stroke();
+                });
+            }
+        }
+        function fireAntennaRays() {
+            if (geoAnimating) return;
+            geoAnimating = true; geoRays = [];
+            for (let y = 30; y < geoCanvas.height; y += 35) geoRays.push({ y: y, p: 0 });
+            function frame() {
+                let stop = true;
+                geoRays.forEach(r => { r.p += 0.025; if(r.p < 1) stop = false; });
+                drawGeometryScene();
+                if (!stop) requestAnimationFrame(frame); else geoAnimating = false;
+            }
+            frame();
+        }
+
+        // --- 오리지널 5지선다 완전 랜덤 셔플 퀴즈 엔진 ---
+        let currentQuizCategory = '';
+        function triggerQuizPrompt(category) {
+            currentQuizCategory = category;
+            const bank = quizDatabase[category];
+            const quizSource = bank[Math.floor(Math.random() * bank.length)];
+            
+            const colorMap = { function: 'text-rose-500', derivative: 'text-orange-500', calculus: 'text-sky-500', probability: 'text-emerald-500', geometry: 'text-indigo-500' };
+            document.getElementById('quiz-icon').innerHTML = `<i class="fa-solid fa-trophy ${colorMap[category]}"></i>`;
+            document.getElementById('quiz-question').textContent = quizSource.question;
+
+            let allOptions = [
+                { text: quizSource.correct, isCorrect: true },
+                ...quizSource.incorrects.map(txt => ({ text: txt, isCorrect: false }))
+            ];
+
+            // 피셔 예이츠 무작위 셔플 가동
+            for (let i = allOptions.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [allOptions[i], allOptions[j]] = [allOptions[j], allOptions[i]];
+            }
+
+            const optContainer = document.getElementById('quiz-options');
+            optContainer.innerHTML = '';
+            allOptions.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold p-3.5 rounded-2xl comic-border text-left text-sm transition-all active:translate-y-[1px]";
+                btn.textContent = `${idx + 1}. ${opt.text}`;
+                btn.onclick = () => {
+                    if (opt.isCorrect) {
+                        showToast("정답입니다! 명예 뱃지가 오픈되었어요!", "success");
+                        triggerBadgeReward(category);
+                        closeQuiz();
+                    } else {
+                        showToast("틀렸습니다! 실험 기구를 다시 관찰해보세요.", "error");
+                    }
+                };
+                optContainer.appendChild(btn);
+            });
+
+            document.getElementById('quiz-modal').classList.remove('hidden');
+        }
+
+        function closeQuiz() { document.getElementById('quiz-modal').classList.add('hidden'); }
+        window.addEventListener('resize', () => { switchTab(currentTab); });
+        window.onload = function() { switchTab('home'); };
+    </script>
+</body>
+</html>
